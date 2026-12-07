@@ -1,30 +1,101 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="nl">
 <head>
-    <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link href="http://fonts.cdnfonts.com/css/sf-pixelate" rel="stylesheet">
-    <link rel="stylesheet" href="style.css">
-    <title>Hangman</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Galgje NL — Dutch Vocabulary & Article Trainer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Press+Start+2P&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-    <h1>Hangman Pixel</h1>
-    <div>
-        <canvas id="canvas"></canvas>
-        <div id="usedLetters"></div>
-    </div>
-    <div id="wordContainer"></div>
-    <button id="startButton">start</button>
-    <h3 id="setDifficulty">Set difficulty</h3>
-    <button class="difficulty" id="easy">Easy</button>
-    <button class="difficulty" id="medium">Medium</button>
-    <button class="difficulty" id="hard">hard</button>
+  <main class="game-container">
+    <header class="top-bar">
+      <div class="title-block">
+        <span class="tag">Nederlands Oefenen</span>
+        <h1>GALGJE NL</h1>
+      </div>
 
-    <button class="difficulty" id="reset">Reset</button>
+      <div class="stats-panel" aria-label="Player progress">
+        <div class="stat-box">
+          <span class="stat-label">Streak</span>
+          <span class="stat-value" id="streakValue">0</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-label">Mastered</span>
+          <span class="stat-value" id="masteredValue">0</span>
+        </div>
+      </div>
+    </header>
 
-    
-<script src="script.js" defer></script>
-<script src="words.js" defer></script>
+    <section class="controls-bar" aria-label="Game settings">
+      <div class="level-selector" role="group" aria-label="CEFR Difficulty Level">
+        <button type="button" class="level-btn active" data-level="ALL">All</button>
+        <button type="button" class="level-btn" data-level="A1">A1</button>
+        <button type="button" class="level-btn" data-level="A2">A2</button>
+        <button type="button" class="level-btn" data-level="B1">B1</button>
+      </div>
+
+      <div class="action-buttons">
+        <button type="button" id="hintBtn" class="btn btn-secondary" title="Costs 1 life">
+          💡 Hint (-1 ❤️)
+        </button>
+        <button type="button" id="newWordBtn" class="btn btn-primary">
+          Next Word →
+        </button>
+      </div>
+    </section>
+
+    <section class="arena">
+      <div class="gallows-card">
+        <canvas id="canvas" width="160" height="200" aria-label="Hangman pixel illustration"></canvas>
+        <div class="lives-indicator" id="livesText">Lives: 6 / 6</div>
+      </div>
+
+      <div class="word-card">
+        <div class="word-badges">
+          <span class="badge badge-level" id="wordLevelBadge">A1</span>
+          <span class="badge badge-category" id="wordCategoryBadge">Category</span>
+        </div>
+
+        <p class="hint-banner hidden" id="hintBanner"></p>
+
+        <div id="wordContainer" class="word-slots" aria-live="polite"></div>
+
+        <!-- De / Het Bonus Challenge -->
+        <div id="articleChallenge" class="article-box hidden">
+          <p class="article-prompt">Bonus! Which definite article goes with this noun?</p>
+          <div class="article-buttons">
+            <button type="button" class="btn article-btn" data-article="de">de</button>
+            <button type="button" class="btn article-btn" data-article="het">het</button>
+          </div>
+        </div>
+
+        <!-- Post-round Translation & Pronunciation Card -->
+        <div id="resultCard" class="result-box hidden">
+          <div class="result-header">
+            <span id="resultStatus" class="result-status">Goed gedaan!</span>
+            <button type="button" id="speakBtn" class="speak-btn" title="Listen pronunciation">
+              🔊 Luister
+            </button>
+          </div>
+          <p class="full-word" id="fullWordDisplay"></p>
+          <p class="translation" id="translationDisplay"></p>
+          <blockquote class="example-box">
+            <p class="example-nl" id="exampleNlDisplay"></p>
+            <p class="example-en" id="exampleEnDisplay"></p>
+          </blockquote>
+        </div>
+      </div>
+    </section>
+
+    <section class="keyboard" id="keyboard" aria-label="On-screen keyboard"></section>
+  </main>
+
+  <script src="app.js"></script>
 </body>
 </html>
