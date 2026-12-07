@@ -1,22 +1,27 @@
-## Parte 2: Overhaul de `hangman-game` → `galgje-nl` (Dutch Vocabulary Trainer)
+# Galgje NL — Dutch Vocabulary & Article Trainer
 
-### Qué se corrigió y mejoró respecto a tu versión original
-* **Bugs corregidos:** Se eliminó el `window.location.reload()` al reiniciar, las variables globales sin declarar (`usedLetters`, `mistakes`), la referencia rota a `words.js`, el filtro que descartaba palabras de 5, 7 y 8 letras, y el enlace HTTP de la fuente (`[http://fonts.cdnfonts.com](http://fonts.cdnfonts.com)`) que bloqueaba los estilos en GitHub Pages[cite: 31, 33].
-* **Estética Pixel-Art mejorada:** Conserva el muñeco dibujado en `<canvas>` y la paleta morado/terracota original, pero usando Google Fonts por HTTPS (`Press Start 2P` + `Inter` para lectura cómoda) y un teclado interactivo en pantalla + soporte de teclado físico[cite: 31, 33, 34].
-* **Mecánicas reales para aprender neerlandés:**
-  1. **Niveles MCER (`A1`, `A2`, `B1`)** y categorías cotidianas cargadas desde `data/words.json`.
-  2. **Ronda bonus de artículo (*de* vs. *het*):** Al adivinar un sustantivo, aparece un reto rápido para acertar su artículo y sumar puntos extra.
-  3. **Pronunciación nativa (`nl-NL`):** Botón de audio (y reproducción automática opcional) usando la `Web Speech API` nativa del navegador, sin API keys.
-  4. **Sistema de pistas y progreso:** Botón de pista (muestra traducción y categoría a cambio de 1 intento) + estadísticas de racha y palabras dominadas guardadas en `localStorage`.
+A retro pixel-art Hangman game (*Galgje*) redesigned as an interactive Dutch language-learning tool. Players guess CEFR-graded Dutch vocabulary, practice grammatical gender (`de` vs. `het`), and listen to native pronunciation directly in the browser.
 
-### Estructura de carpetas
-Renombra tu repositorio en GitHub a **`galgje-nl`** y organiza los archivos así:
+🔗 **[Live Demo](https://2tough.github.io/galgje-nl/)**
+
+![Galgje NL Preview](./preview.png)
+
+## Key Features
+
+- **CEFR-Graded Dutch Dictionary (`A1`, `A2`, `B1`):** Structured JSON dataset (`data/words.json`) organized by proficiency level and everyday categories (transport, supermarket, work, society) with English translations and contextual example sentences.
+- **`de` vs. `het` Bonus Round:** Solving a Dutch noun triggers a rapid grammatical gender challenge to earn bonus streak points.
+- **Native Dutch Pronunciation:** Uses the browser's built-in **Web Speech API** (`nl-NL`) to pronounce solved words and full example sentences with zero external API keys.
+- **Smart Hint System:** Reveals the English translation and category at the cost of one life.
+- **Persistent Progress Tracking:** Saves win streaks and mastered vocabulary in `localStorage`, automatically prioritizing unmastered words in upcoming rounds.
+- **Dual Input & Pixel Canvas:** Supports both physical keyboard input and an interactive on-screen keyboard paired with a custom HTML5 `<canvas>` pixel-art gallows.
+
+## Project Structure
 
 ```text
 galgje-nl/
-├── index.html
-├── style.css
-├── app.js
-├── README.md
+├── index.html        # Semantic layout and game UI
+├── style.css         # Retro pixel-art theme and responsive grid
+├── app.js            # Game state, Web Speech API, canvas rendering & localStorage
+├── preview.png       # Application screenshot
 └── data/
-    └── words.json
+    └── words.json    # CEFR-graded Dutch vocabulary dataset
