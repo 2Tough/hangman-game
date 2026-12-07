@@ -1,8 +1,8 @@
 # Galgje NL — Dutch Vocabulary & Article Trainer
 
 A retro pixel-art Hangman game (*Galgje*) redesigned as an interactive Dutch language-learning tool. Players guess CEFR-graded Dutch vocabulary, practice grammatical gender (`de` vs. `het`), and listen to native pronunciation directly in the browser.
-
-![Galgje NL Preview]<img width="923" height="740" alt="image" src="https://github.com/user-attachments/assets/dcedcfba-493e-4582-8b1a-d5042df3b298" />
+Live view: https://2tough.github.io/hangman-game/
+[Galgje NL Preview]<img width="923" height="740" alt="image" src="https://github.com/user-attachments/assets/dcedcfba-493e-4582-8b1a-d5042df3b298" />
 
 
 ## Key Features
